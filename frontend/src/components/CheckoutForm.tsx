@@ -14,6 +14,7 @@ type CheckoutFormProps = {
   loadingCreate: boolean;
   loadingComplete: boolean;
   loadingRefresh: boolean;
+  actionDisabled?: boolean;
   onCreateCheckout: () => void;
   onCompletePaymentMock: () => void;
   onRefresh: () => void;
@@ -27,6 +28,7 @@ export function CheckoutForm({
   loadingCreate,
   loadingComplete,
   loadingRefresh,
+  actionDisabled = false,
   onCreateCheckout,
   onCompletePaymentMock,
   onRefresh,
@@ -60,8 +62,11 @@ export function CheckoutForm({
         <button
           type="button"
           onClick={onCreateCheckout}
-          disabled={loadingCreate || !selectedPlanId}
-          style={{ ...buttonPrimary, opacity: loadingCreate || !selectedPlanId ? 0.6 : 1 }}
+          disabled={actionDisabled || loadingCreate || !selectedPlanId}
+          style={{
+            ...buttonPrimary,
+            opacity: actionDisabled || loadingCreate || !selectedPlanId ? 0.6 : 1,
+          }}
         >
           {loadingCreate ? t.creatingCheckout : t.createCheckout}
         </button>
@@ -69,8 +74,11 @@ export function CheckoutForm({
         <button
           type="button"
           onClick={onCompletePaymentMock}
-          disabled={loadingComplete || !checkout}
-          style={{ ...buttonPrimary, opacity: loadingComplete || !checkout ? 0.6 : 1 }}
+          disabled={actionDisabled || loadingComplete || !checkout}
+          style={{
+            ...buttonPrimary,
+            opacity: actionDisabled || loadingComplete || !checkout ? 0.6 : 1,
+          }}
         >
           {loadingComplete ? t.completingPayment : t.completePaymentMock}
         </button>
@@ -78,8 +86,11 @@ export function CheckoutForm({
         <button
           type="button"
           onClick={onRefresh}
-          disabled={loadingRefresh || !checkout}
-          style={{ ...buttonSecondary, opacity: loadingRefresh || !checkout ? 0.6 : 1 }}
+          disabled={actionDisabled || loadingRefresh || !checkout}
+          style={{
+            ...buttonSecondary,
+            opacity: actionDisabled || loadingRefresh || !checkout ? 0.6 : 1,
+          }}
         >
           {loadingRefresh ? t.refreshing : t.refreshStatus}
         </button>

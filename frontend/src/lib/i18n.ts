@@ -43,6 +43,8 @@ export type Messages = {
   errMissingEmail: string;
   errMissingCheckout: string;
   errRequestFailed: string;
+  errApiConnection: string;
+  errNotFound: string;
   footer: string;
   langSwitchLabel: string;
   langEn: string;
@@ -89,6 +91,10 @@ const en: Messages = {
   errMissingEmail: "Please enter a demo email.",
   errMissingCheckout: "Please create checkout first.",
   errRequestFailed: "Request failed. Please try again.",
+  errApiConnection:
+    "Unable to connect to the demo API. Please try again after the service starts.",
+  errNotFound:
+    "The requested resource could not be found. Try refreshing or starting a new checkout.",
   footer:
     "Demo workflow only. Mock provider by default — no API keys. Fictional customer data only.",
   langSwitchLabel: "Language",
@@ -136,6 +142,10 @@ const ja: Messages = {
   errMissingEmail: "デモ用メールを入力してください。",
   errMissingCheckout: "先にチェックアウトを作成してください。",
   errRequestFailed: "リクエストに失敗しました。再試行してください。",
+  errApiConnection:
+    "デモAPIに接続できませんでした。サービス起動後に、もう一度お試しください。",
+  errNotFound:
+    "要求されたリソースが見つかりませんでした。更新するか、新しいチェックアウトを開始してください。",
   footer: "デモ用ワークフローです。デフォルトはモックプロバイダ（APIキー不要）。",
   langSwitchLabel: "言語",
   langEn: "EN",

@@ -11,6 +11,7 @@ import {
   createCheckoutSession,
   fetchEventLog,
   fetchSubscriptionStatus,
+  formatApiError,
 } from "@/lib/api";
 import { DEMO_EMAIL, getMessages } from "@/lib/i18n";
 import { useLocale } from "@/lib/locale-context";
@@ -75,8 +76,7 @@ export function HomePage() {
       setStatus(statusResponse);
       setEvents(eventResponse.events);
     } catch (err) {
-      const message = err instanceof Error ? err.message : t.errRequestFailed;
-      setError(`${t.errorPrefix}: ${message}`);
+      setError(`${t.errorPrefix}: ${formatApiError(err, locale, t)}`);
     } finally {
       setLoadingRefresh(false);
     }
@@ -104,8 +104,7 @@ export function HomePage() {
       setEvents([]);
       await refreshStatusAndEvents(created.customerId);
     } catch (err) {
-      const message = err instanceof Error ? err.message : t.errRequestFailed;
-      setError(`${t.errorPrefix}: ${message}`);
+      setError(`${t.errorPrefix}: ${formatApiError(err, locale, t)}`);
     } finally {
       setLoadingCreate(false);
     }
@@ -122,8 +121,7 @@ export function HomePage() {
       await completePaymentMock(checkout.sessionId);
       await refreshStatusAndEvents(checkout.customerId);
     } catch (err) {
-      const message = err instanceof Error ? err.message : t.errRequestFailed;
-      setError(`${t.errorPrefix}: ${message}`);
+      setError(`${t.errorPrefix}: ${formatApiError(err, locale, t)}`);
     } finally {
       setLoadingComplete(false);
     }
@@ -183,6 +181,7 @@ export function HomePage() {
               loadingCreate={loadingCreate}
               loadingComplete={loadingComplete}
               loadingRefresh={loadingRefresh}
+              actionDisabled={loadingAny}
               onCreateCheckout={() => void handleCreateCheckout()}
               onCompletePaymentMock={() => void handleCompletePaymentMock()}
               onRefresh={() => void refreshStatusAndEvents()}

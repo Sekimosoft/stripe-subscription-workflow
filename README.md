@@ -4,7 +4,7 @@
 
 A portfolio demo by [Sekimosoft](https://sekimosoft.com) from the BizDXAI platform.
 
-**Status:** v1.0.0 — Public demo uses Mock provider (no API keys)  
+**Status:** v1.0.1 — Live demo active, Mock provider default  
 **Repository:** https://github.com/Sekimosoft/stripe-subscription-workflow  
 **Languages:** EN / JP toggle (default EN)
 
@@ -40,7 +40,20 @@ This demo proves: **provider abstraction**, **signature verification**, **idempo
 
 ## 3. Live demo
 
-**URL:** _(Deploy via Render Blueprint — see render.yaml)_
+**URL:** https://stripe-subscription-web.onrender.com  
+**API:** https://stripe-subscription-api-wp47.onrender.com (health check only — not for client materials)
+
+**Public demo (Mock provider):** No Stripe keys required. Select Pro Monthly → enter `demo@example.invalid` → Create checkout → Complete payment (Mock) → subscription becomes **Active** with `checkout.session.completed` and `invoice.paid` events in the log.
+
+| Scenario | How to trigger | Expected outcome |
+|---|---|---|
+| Success | Default email → Create checkout → Complete payment (Mock) | State **Active**, webhook events logged |
+| Payment failure | Use `fail@demo.invalid` | State **Payment failed** |
+| EN / JP | Header language toggle | Localized labels and error messages |
+
+Network errors show a friendly message — raw `Failed to fetch` and `Not Found` are never shown in the UI.
+
+**Stripe adapter:** Set `PAYMENT_PROVIDER=stripe` with test credentials for hosted checkout and real signed webhooks — separate from the public Mock demo.
 
 **Run locally:**
 
@@ -56,7 +69,25 @@ Open http://localhost:3000 — use `demo@example.invalid`. Use `fail@demo.invali
 
 ---
 
-## 4. How it works
+## 4. Screenshots
+
+Synthetic demo data only — fictional emails (`@example.invalid`).
+
+| EN checkout created | EN Active subscription | JP Active subscription |
+|---|---|---|
+| ![EN checkout](./docs/screenshots/screenshot-en-checkout.png) | ![EN active](./docs/screenshots/screenshot-en-active.png) | ![JP active](./docs/screenshots/screenshot-ja-active.png) |
+
+Regenerate from the live demo:
+
+```bash
+npm install -D playwright
+npx playwright install chromium
+node scripts/capture-screenshots.mjs
+```
+
+---
+
+## 5. How it works
 
 ```text
 Plan → Create checkout → Payment provider
@@ -65,9 +96,11 @@ Plan → Create checkout → Payment provider
 
 **Subscription states:** `initial` → `checkout_created` → `pending` → `active` | `payment_failed` | `canceled`
 
+**Webhook handling (Stripe mode):** Raw body signature verification → idempotent event ID store → subscription state update. Mock mode simulates the same event sequence via the in-app complete-payment endpoint.
+
 ---
 
-## 5. Architecture
+## 6. Architecture
 
 ```text
 frontend/          Next.js UI (EN/JP)
@@ -81,7 +114,7 @@ No database in V1 — in-memory state resets on restart.
 
 ---
 
-## 6. Design principles
+## 7. Design principles
 
 - Mock default for public demo — honest about Stripe adapter separately
 - Webhook signature verification on raw body (Stripe mode)
@@ -91,7 +124,7 @@ No database in V1 — in-memory state resets on restart.
 
 ---
 
-## 7. Key design decisions
+## 8. Key design decisions
 
 | Decision | Rationale |
 |---|---|
@@ -102,7 +135,7 @@ No database in V1 — in-memory state resets on restart.
 
 ---
 
-## 8. How to run
+## 9. How to run
 
 See `.env.example`. Key variables:
 
@@ -116,7 +149,7 @@ See `.env.example`. Key variables:
 
 ---
 
-## 9. Testing
+## 10. Testing
 
 ```bash
 cd backend && pytest -v
@@ -127,7 +160,7 @@ CI: GitHub Actions on push to `main`.
 
 ---
 
-## 10. Security and privacy
+## 11. Security and privacy
 
 - No live money, no real card data
 - Secrets never committed — `.env.example` only
@@ -139,8 +172,11 @@ CI: GitHub Actions on push to `main`.
 ## Deploy (Render)
 
 1. **New → Blueprint** → connect this repository
-2. Confirm actual issued URLs in Render dashboard
-3. Set `CORS_ORIGINS`, `APP_BASE_URL`, `NEXT_PUBLIC_API_URL`
-4. Redeploy frontend after setting `NEXT_PUBLIC_API_URL` (build-time variable)
+2. Confirm **actual issued URLs** in Render dashboard (backend may differ from service name — e.g. `stripe-subscription-api-wp47`)
+3. Set backend `CORS_ORIGINS` to frontend URL (e.g. `https://stripe-subscription-web.onrender.com`)
+4. Set backend `APP_BASE_URL` to frontend URL
+5. Set frontend `NEXT_PUBLIC_API_URL` to backend URL (trailing slash is stripped automatically)
+6. **Redeploy frontend** after setting `NEXT_PUBLIC_API_URL` (build-time variable)
+7. Smoke test: health (`provider: mock`) → checkout → mock payment → Active + events
 
 For Stripe test mode: add `STRIPE_SECRET_KEY` and `STRIPE_WEBHOOK_SECRET`, set `PAYMENT_PROVIDER=stripe`.
