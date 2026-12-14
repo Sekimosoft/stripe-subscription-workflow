@@ -230,7 +230,7 @@ export function HomePage() {
             <span>Technology Stack · Next.js, TypeScript, Python, FastAPI</span>
             <a href="https://github.com/Sekimosoft/stripe-subscription-workflow">GitHub</a>
             <a href="https://sekimosoft.com/">Back to Sekimosoft</a>
-            <a href="https://sekimosoft.com/contact">Discuss Your Project</a>
+            <a href="https://sekimosoft.com/contact/project">Discuss Your Project</a>
           </nav>
         )}
         <footer style={{ marginTop: "2.5rem", color: colors.muted, fontSize: "0.875rem" }}>
