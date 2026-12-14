@@ -40,7 +40,7 @@ export function EventLogPanel({ events }: EventLogPanelProps) {
                 <span style={{ color: colors.muted }}>{t.eventType}: </span>
                 {event.type}
               </p>
-              <p style={{ margin: 0, color: colors.muted, fontSize: "0.82rem" }}>{event.createdAt}</p>
+              <p style={{ margin: 0, color: colors.muted, fontSize: "0.82rem" }}>{new Date(event.createdAt).toLocaleString(locale === "en" ? "en-US" : "ja-JP", { timeZone: "UTC" })} UTC</p>
             </div>
           ))}
         </div>

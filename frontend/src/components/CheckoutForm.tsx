@@ -46,7 +46,7 @@ export function CheckoutForm({
       <label style={{ display: "grid", gap: "0.35rem" }}>
         <span style={{ color: colors.muted, fontSize: "0.875rem" }}>{t.emailLabel}</span>
         <input
-          type="email"
+          type="email" disabled={actionDisabled}
           value={email}
           onChange={(e) => onEmailChange(e.target.value)}
           placeholder={t.emailPlaceholder}

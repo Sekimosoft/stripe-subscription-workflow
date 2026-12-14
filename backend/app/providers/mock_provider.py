@@ -19,8 +19,6 @@ class MockPaymentProvider(PaymentProvider):
         app_base_url: str,
     ) -> ProviderCheckoutSession:
         _ = (plan_id, locale, customer_id, correlation_id)
-        if email.strip().lower() == "fail@demo.invalid":
-            raise RuntimeError("Mock provider forced failure for testing.")
         session_id = f"mock_cs_{uuid.uuid4().hex[:20]}"
         checkout_url = f"{app_base_url.rstrip('/')}/mock/checkout/{session_id}"
         return ProviderCheckoutSession(session_id=session_id, checkout_url=checkout_url)
@@ -40,18 +38,18 @@ class MockPaymentProvider(PaymentProvider):
             metadata=metadata,
         )
 
-    def build_mock_success_events(self, session_id: str) -> list[ProviderWebhookEvent]:
+    def build_mock_events(self, session_id: str, *, failed: bool) -> list[ProviderWebhookEvent]:
         return [
             ProviderWebhookEvent(
-                event_id=f"evt_mock_checkout_{uuid.uuid4().hex[:12]}",
+                event_id=f"evt_mock_checkout_{session_id}",
                 event_type="checkout.session.completed",
                 customer_id=None,
                 session_id=session_id,
                 metadata={},
             ),
             ProviderWebhookEvent(
-                event_id=f"evt_mock_invoice_paid_{uuid.uuid4().hex[:12]}",
-                event_type="invoice.paid",
+                event_id=f"evt_mock_invoice_{session_id}",
+                event_type="invoice.payment_failed" if failed else "invoice.paid",
                 customer_id=None,
                 session_id=session_id,
                 metadata={},

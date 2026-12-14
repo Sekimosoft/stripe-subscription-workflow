@@ -56,12 +56,18 @@ async def test_mock_checkout_failure_email(client, monkeypatch):
         "/api/v1/checkout",
         json={"email": "fail@demo.invalid", "planId": "pro_monthly", "locale": "en"},
     )
-    assert response.status_code == 502
-    detail = response.json()["detail"]
-    assert detail["error"] == "Unable to create checkout session at this time."
-    assert "forced failure" not in detail["error"].lower()
-    assert detail["executionId"]
-    assert detail["correlationId"]
+    assert response.status_code == 200
+    checkout = response.json()
+    payload = {"sessionId": checkout["sessionId"]}
+    result = await client.post("/api/v1/mock/complete-payment", json=payload)
+    assert result.status_code == 200
+    assert result.json()["state"] == "payment_failed"
+    repeated = await client.post("/api/v1/mock/complete-payment", json=payload)
+    assert repeated.json()["appliedEventIds"] == []
+    events = await client.get(f"/api/v1/events/{checkout['customerId']}")
+    assert [e["type"] for e in events.json()["events"]] == [
+        "checkout.session.completed", "invoice.payment_failed"
+    ]
 
 
 def _stripe_signature_header(payload: str, secret: str) -> str:

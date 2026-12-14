@@ -91,6 +91,9 @@ export function HomePage() {
       setError(t.errMissingEmail);
       return;
     }
+    setCheckout(null);
+    setStatus(null);
+    setEvents([]);
     setLoadingCreate(true);
     setError("");
     try {
@@ -154,6 +157,14 @@ export function HomePage() {
             {t.description}
           </p>
         </header>
+        {locale === "en" && (
+          <aside className="demoGuide" aria-label="Sample instructions">
+            <strong>Mock provider · No charges or real payment details.</strong>
+            <p>Try it in 3 steps · No sign-up required</p>
+            <ol><li>Use demo@example.invalid or fail@demo.invalid.</li><li>Create checkout and complete the mock payment.</li><li>Check the status and event history. Change the email to start over.</li></ol>
+            <div role="status">{loadingAny ? "Working… The sample service may take a minute to start." : error ? "If the service is starting, wait a moment and retry." : "Use fictional data only."}</div>
+          </aside>
+        )}
 
         <div style={{ display: "grid", gap: "1.5rem", minWidth: 0, maxWidth: "100%" }}>
           <section style={layout.card}>
@@ -175,7 +186,13 @@ export function HomePage() {
             <h2 style={{ margin: "0 0 1rem", fontSize: "1.125rem" }}>{t.stepCheckout}</h2>
             <CheckoutForm
               email={email}
-              onEmailChange={setEmail}
+              onEmailChange={(value) => {
+                setEmail(value);
+                setCheckout(null);
+                setStatus(null);
+                setEvents([]);
+                setError("");
+              }}
               selectedPlanId={selectedPlanId}
               checkout={checkout}
               loadingCreate={loadingCreate}
@@ -208,6 +225,14 @@ export function HomePage() {
           </p>
         )}
 
+        {locale === "en" && (
+          <nav className="demoLinks" aria-label="Project resources">
+            <span>Technology Stack · Next.js, TypeScript, Python, FastAPI</span>
+            <a href="https://github.com/Sekimosoft/stripe-subscription-workflow">GitHub</a>
+            <a href="https://sekimosoft.com/">Back to Sekimosoft</a>
+            <a href="https://sekimosoft.com/contact">Discuss Your Project</a>
+          </nav>
+        )}
         <footer style={{ marginTop: "2.5rem", color: colors.muted, fontSize: "0.875rem" }}>
           {t.footer}
         </footer>

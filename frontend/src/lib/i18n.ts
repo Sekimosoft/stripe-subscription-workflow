@@ -55,7 +55,7 @@ const en: Messages = {
   brand: "Sekimosoft · Portfolio Demo",
   title: "Stripe Subscription Workflow",
   description:
-    "Select a plan, create a checkout session, complete payment in mock mode, and review subscription status with signed webhook event handling.",
+    "See how a simulated payment changes access to a subscription and creates a billing history.",
   stepPlan: "1. Plan selection",
   stepCheckout: "2. Checkout",
   stepStatus: "3. Status and events",

@@ -20,3 +20,22 @@ input:focus-visible {
   outline: 2px solid #3b82f6;
   outline-offset: 2px;
 }
+
+.demoGuide, .demoLinks {
+  margin: 1rem 0;
+  padding: 1rem;
+  border: 1px solid #43536a;
+  border-radius: 12px;
+  font-size: .9rem;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+.demoGuide strong, .demoLinks a { color: #86e3da; }
+.demoGuide p { margin: .5rem 0; font-weight: 600; }
+.demoGuide ol { margin: .4rem 0; padding-left: 1.25rem; list-style: decimal; }
+.demoGuide div { color: #c1cddc; }
+.demoLinks { display: flex; gap: .75rem 1.25rem; flex-wrap: wrap; }
+.demoLinks a { text-decoration: underline; text-underline-offset: 3px; }
+@media (min-width: 850px) {
+  .demoGuide ol { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 2rem; }
+}

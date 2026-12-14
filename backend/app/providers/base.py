@@ -39,5 +39,5 @@ class PaymentProvider(ABC):
     def parse_webhook_event(self, payload: bytes, signature: str | None) -> ProviderWebhookEvent:
         raise NotImplementedError
 
-    def build_mock_success_events(self, session_id: str) -> list[ProviderWebhookEvent]:
+    def build_mock_events(self, session_id: str, *, failed: bool) -> list[ProviderWebhookEvent]:
         raise NotImplementedError("Mock payment simulation is only available for mock provider.")

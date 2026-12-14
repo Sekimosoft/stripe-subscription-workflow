@@ -152,7 +152,8 @@ class SubscriptionService:
             )
 
         event_ids: list[str] = []
-        for event in self._provider.build_mock_success_events(session_id):
+        failed = record.email.strip().lower() == "fail@demo.invalid"
+        for event in self._provider.build_mock_events(session_id, failed=failed):
             result = self._apply_event(
                 event,
                 execution_id=execution_id,

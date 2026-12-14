@@ -1,5 +1,15 @@
 # Stripe Subscription Workflow
 
+### English walkthrough
+
+[Open the sample](https://stripe-subscription-web.onrender.com/) · Mock provider · No charges or real payment details.
+
+1. Use demo@example.invalid or fail@demo.invalid.
+2. Create checkout and complete the mock payment.
+3. Check the status and event history. Change the email to start over.
+
+Use fictional data only. On a cold start, wait for the service to wake up and retry once. No sign-up required. A declined mock invoice transitions to payment_failed after checkout. Repeating completion for the same session adds no events.
+
 **From plan selection to signed webhook — subscription state you can audit.**
 
 A portfolio demo by [Sekimosoft](https://sekimosoft.com) from the BizDXAI platform.
