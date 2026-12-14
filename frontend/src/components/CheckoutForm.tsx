@@ -117,7 +117,7 @@ export function CheckoutForm({
             {t.correlationId}: <span style={{ color: colors.text }}>{checkout.correlationId}</span>
           </p>
           <p style={{ margin: 0, fontSize: "0.875rem", color: colors.muted }}>
-            {t.statusLabel}:{" "}
+            {locale === "en" ? "Initial checkout status" : t.statusLabel}:{" "}
             <span style={{ color: colors.text }}>{labelSubscriptionState(locale, checkout.state)}</span>
           </p>
         </div>
