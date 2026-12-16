@@ -46,7 +46,8 @@ export function useStore<T>(key: string, seed: () => T) {
       msg(message);
       return true;
     } catch (e) {
-      err(e instanceof Error ? e.message : "Save failed");
+      err(e instanceof Error && e.message === "Another tab changed this workspace. Reload before saving."
+        ? e.message : "Save failed");
       msg("");
       return false;
     }
