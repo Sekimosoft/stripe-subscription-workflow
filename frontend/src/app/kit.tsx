@@ -68,7 +68,7 @@ export function useStore<T>(key: string, seed: () => T) {
         }}
       >
         {tr("Restore samples")} </button>
-      {error ? <b role="alert">{tr(error)}</b> : <b role="status">{tr(notice)}</b>}
+      {error ? <b role="alert">{tr(error)}</b> : <b role="status">{tr(state ? notice : "Loading saved data…")}</b>}
     </div>
   );
   return { state, save, fail, panel };
@@ -151,7 +151,7 @@ export function Exports<T extends object>({
   }
   return (
     <div className="bar">
-      <span>{rows.length} {tr("records")}</span>
+      <span aria-live="polite">{rows.length ? <>{rows.length} {tr("records")}</> : tr("No matching records.")}</span>
       {["csv", "json"].map((f) => (
         <button
           key={f}

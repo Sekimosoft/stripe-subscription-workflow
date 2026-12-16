@@ -165,7 +165,9 @@ const messages: Record<string,string> = {
   "Sales": "営業",
   "Succeeded": "成功",
   "Copy": "コピー",
-  "Already imported": "取込済み"
+  "Already imported": "取込済み",
+  "Loading saved data…": "保存データを読み込んでいます…",
+  "No matching records.": "該当するデータはありません。"
 };
 export function translate(text:string):string{
  const key=text.trim().replace(/\s+/g," ");
