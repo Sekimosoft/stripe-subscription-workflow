@@ -1,5 +1,9 @@
 # Stripe Subscription Workflow
 
+## V2 · Stripe Subscription Workflow
+
+Start a sample subscription, change its plan and try a declined payment. Inspect invoices and webhook history. No real charges, card collection or Stripe requests. Use fictional records only. This workspace runs in the browser and persists in localStorage across normal restarts. Tabs must reload after a conflicting edit. Clearing site data removes local records. No account, cross-device sync or shared storage. Export before restoring samples. All rates and timings are calculated from local operations. The separate API walkthrough retains the existing backend and Japanese interface.
+
 ### English walkthrough
 
 [Open the sample](https://stripe-subscription-web.onrender.com/) · Mock provider · No charges or real payment details.
