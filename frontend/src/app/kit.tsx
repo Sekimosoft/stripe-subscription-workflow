@@ -1,3 +1,4 @@
+import {useCopy} from "@/lib/workspace-ja";
 import { useState, useEffect, type ReactNode } from "react";
 export const id = () => crypto.randomUUID();
 export const now = () => new Date().toISOString();
@@ -7,6 +8,7 @@ export const pct = (count: number, total: number) =>
 export const duration = (start: number) =>
   Math.max(0, performance.now() - start);
 export function useStore<T>(key: string, seed: () => T) {
+  const tr=useCopy();
   const [state, set] = useState<T | null>(null),
     [error, err] = useState(""),
     [notice, msg] = useState("");
@@ -59,25 +61,25 @@ export function useStore<T>(key: string, seed: () => T) {
         className="light"
         onClick={() => {
           if (
-            confirm("Replace this workspace and history with sample data?") &&
+            confirm(tr("Replace this workspace and history with sample data?")) &&
             save(seed(), "Samples restored", true)
           )
             location.reload();
         }}
       >
-        Restore samples
-      </button>
-      {error ? <b role="alert">{error}</b> : <b role="status">{notice}</b>}
+        {tr("Restore samples")} </button>
+      {error ? <b role="alert">{tr(error)}</b> : <b role="status">{tr(notice)}</b>}
     </div>
   );
   return { state, save, fail, panel };
 }
 export function Metrics({ items }: { items: Record<string, ReactNode> }) {
+  const tr=useCopy();
   return (
     <div className="metrics">
       {Object.entries(items).map(([key, v]) => (
         <article key={key}>
-          {key}
+          {tr(key)}
           <b>{v}</b>
         </article>
       ))}
@@ -95,13 +97,14 @@ export function Field({
   set: (s: string) => void;
   options?: readonly string[];
 }) {
+  const tr=useCopy();
   return (
     <label>
-      {label}
+      {tr(label)}
       {options ? (
         <select value={value} onChange={(e) => set(e.target.value)}>
           {options.map((o) => (
-            <option key={o}>{o}</option>
+            <option key={o} value={o}>{tr(o)}</option>
           ))}
         </select>
       ) : (
@@ -126,6 +129,7 @@ export function Exports<T extends object>({
   rows: T[];
   name: string;
 }) {
+  const tr=useCopy();
   function download(format: string) {
     const fields = Array.from(new Set(rows.flatMap((r) => Object.keys(r))));
     const body =
@@ -147,7 +151,7 @@ export function Exports<T extends object>({
   }
   return (
     <div className="bar">
-      <span>{rows.length} records</span>
+      <span>{rows.length} {tr("records")}</span>
       {["csv", "json"].map((f) => (
         <button
           key={f}
@@ -155,7 +159,7 @@ export function Exports<T extends object>({
           className="light"
           onClick={() => download(f)}
         >
-          Export {f.toUpperCase()}
+          {tr("Export")} {f.toUpperCase()}
         </button>
       ))}
     </div>

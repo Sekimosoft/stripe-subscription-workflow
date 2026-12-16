@@ -1,8 +1,10 @@
 "use client";
+import {useCopy} from "@/lib/workspace-ja";
 import { useState } from "react";
 import { Exports, Field, Metrics, pretty, useStore, id } from "./kit";
 import { seed, summary, money, transact, type Book } from "./engine";
 export default function Workspace() {
+  const tr=useCopy();
   const { state, save, fail, panel } = useStore("billing.v2", seed);
   const [contact, choose] = useState(""),
     [plan, pick] = useState(""),
@@ -61,13 +63,13 @@ export default function Workspace() {
   ) {
     return (
       <label>
-        {label}
+        {tr(label)}
         <select value={value} onChange={(e) => set(e.target.value)}>
           {plans
             .filter((p) => p.id !== skip)
             .map((p) => (
               <option value={p.id} key={p.id}>
-                {p.name} · {money(p.cents)} / {p.cycle}
+                {p.name} · {money(p.cents)} / {tr(p.cycle)}
               </option>
             ))}
         </select>
@@ -153,7 +155,7 @@ export default function Workspace() {
       >
         <div className="fields">
           <label>
-            {isPlan ? "Plan name" : "Company"}
+            {tr(isPlan ? "Plan name" : "Company")}
             <input
               name="name"
               required
@@ -163,8 +165,7 @@ export default function Workspace() {
           {isPlan ? (
             <>
               <label>
-                Price (USD)
-                <input
+                {tr("Price (USD)")} <input
                   name="price"
                   type="number"
                   step=".01"
@@ -175,21 +176,19 @@ export default function Workspace() {
                 />
               </label>
               <label>
-                Cycle
-                <select
+                {tr("Cycle")} <select
                   name="cycle"
                   defaultValue={product?.cycle}
                   disabled={used}
                 >
-                  <option>Monthly</option>
-                  <option>Annual</option>
+                  <option value="Monthly">{tr("Monthly")}</option>
+                  <option value="Annual">{tr("Annual")}</option>
                 </select>
               </label>
             </>
           ) : (
             <label>
-              Fictional email
-              <input
+              {tr("Fictional email")} <input
                 name="email"
                 type="email"
                 required
@@ -200,22 +199,21 @@ export default function Workspace() {
         </div>
         <div className="bar">
           <button>
-            {k ? "Save changes" : isPlan ? "Add plan" : "Add customer"}
+            {tr(k ? "Save changes" : isPlan ? "Add plan" : "Add customer")}
           </button>
           {k && !used && (
             <button
               type="button"
               className="light"
               onClick={() => {
-                if (confirm("Remove unused record?"))
+                if (confirm(tr("Remove unused record?")))
                   save(
                     { ...b, [list]: b[list].filter((x) => x.id !== k) },
                     "Removed",
                   );
               }}
             >
-              Remove
-            </button>
+              {tr("Remove")} </button>
           )}
         </div>
       </form>
@@ -246,10 +244,9 @@ export default function Workspace() {
       />
       <div className="grid">
         <section>
-          <h2>New subscription</h2>
+          <h2>{tr("New subscription")}</h2>
           <label>
-            Customer
-            <select value={selected} onChange={(e) => choose(e.target.value)}>
+            {tr("Customer")} <select value={selected} onChange={(e) => choose(e.target.value)}>
               {available.map((c) => (
                 <option key={c.id} value={c.id}>
                   {c.name}
@@ -270,36 +267,29 @@ export default function Workspace() {
             disabled={!selected || !activePlan}
             onClick={() => action("start", selected, activePlan)}
           >
-            Start subscription
-          </button>
+            {tr("Start subscription")} </button>
           <p className="hint">
-            {available.length
+            {tr(available.length
               ? "One live subscription per customer."
-              : "Add a customer to start another subscription."}{" "}
-            Outcome applies to starts and changes. Retry models a successful
-            payment. Changes bill a full term immediately. No proration or
-            automatic renewal.
-          </p>
+              : "Add a customer to start another subscription.")}{" "}
+            {tr("Outcome applies to starts and changes. Retry models a successful payment. Changes bill a full term immediately. No proration or automatic renewal.")} </p>
         </section>
         <section>
-          <h2>Revenue by plan</h2>
+          <h2>{tr("Revenue by plan")}</h2>
           {stats.byPlan.map((p) => (
             <div key={p.id}>
               <div className="pair">
                 <b>
-                  {p.name} · {p.count} active
-                </b>
+                  {p.name} · {p.count} {tr("active")} </b>
                 <span>
-                  {money(p.collected)} paid · {money(p.arr / 12)} MRR
+                  {money(p.collected)} {tr("paid ·")} {money(p.arr / 12)} MRR
                 </span>
               </div>
               <progress max={stats.arr || 1} value={p.arr} />
             </div>
           ))}
           <p className="hint">
-            MRR = active monthly fees + annual fees ÷ 12. ARR = MRR × 12. Paid
-            totals include historical mock payments. Metrics cover all records.
-          </p>
+            {tr("MRR = active monthly fees + annual fees ÷ 12. ARR = MRR × 12. Paid totals include historical mock payments. Metrics cover all records.")} </p>
         </section>
       </div>
       <section>
@@ -314,7 +304,7 @@ export default function Workspace() {
                   query("");
                 }}
               >
-                {x}
+                {tr(x)}
               </button>
             ),
           )}
@@ -335,10 +325,10 @@ export default function Workspace() {
                 <div className="pair">
                   <b>
                     {s.company} · {s.product} · {money(offer(s.plan).cents)} /{" "}
-                    {offer(s.plan).cycle}
+                    {tr(offer(s.plan).cycle)}
                   </b>
                   <b className={s.status === "Active" ? "ok" : "bad"}>
-                    {s.status}
+                    {tr(s.status)}
                   </b>
                 </div>
                 <span>
@@ -348,8 +338,7 @@ export default function Workspace() {
                   <div className="bar">
                     {s.status === "Past due" ? (
                       <button onClick={() => action("retry", s.id, s.plan)}>
-                        Retry payment
-                      </button>
+                        {tr("Retry payment")} </button>
                     ) : (
                       next && (
                         <>
@@ -360,20 +349,18 @@ export default function Workspace() {
                             s.plan,
                           )}
                           <button onClick={() => action("change", s.id, next)}>
-                            Change plan
-                          </button>
+                            {tr("Change plan")} </button>
                         </>
                       )
                     )}
                     <button
                       className="light"
                       onClick={() => {
-                        if (confirm("Cancel " + s.company + " immediately?"))
+                        if (confirm(tr("Cancel subscription")+" · "+s.company+"?"))
                           action("cancel", s.id, s.plan);
                       }}
                     >
-                      Cancel subscription
-                    </button>
+                      {tr("Cancel subscription")} </button>
                   </div>
                 )}
               </div>
@@ -383,9 +370,9 @@ export default function Workspace() {
           bills.map((i) => (
             <div key={i.id} className="row">
               <b>
-                {i.company} · {i.label} · {money(i.cents)} · {i.status}
+                {i.company} · {i.label.replace(/(Annual|Monthly)$/,tr)} · {money(i.cents)} · {tr(i.status)}
               </b>
-              {i.issued} · {i.attempts} payment attempts · {i.id}
+              {i.issued} · {i.attempts} {tr("payment attempts ·")} {i.id}
             </div>
           ))}
         {page === "Webhooks" &&
@@ -394,23 +381,21 @@ export default function Workspace() {
               <b>
                 {e.event} · {e.company}
               </b>
-              {e.at} · {e.detail} · {e.sub}
+              {e.at} · {tr(e.detail)} · {e.sub}
             </div>
           ))}
         {(page === "Customers" || page === "Plans") && (
           <>
             {page === "Plans" && (
               <p>
-                Used plan rates are fixed to preserve billing history. Add a new
-                plan to change pricing.
-              </p>
+                {tr("Used plan rates are fixed to preserve billing history. Add a new plan to change pricing.")} </p>
             )}
             {editor(page === "Plans")}
             {(page === "Plans" ? plans : customers).filter(matches).map((x) => (
               <details className="row" key={x.id}>
                 <summary>
                   {x.name} ·{" "}
-                  {"email" in x ? x.email : money(x.cents) + " " + x.cycle}
+                  {"email" in x ? x.email : money(x.cents) + " " + tr(x.cycle)}
                 </summary>
                 {editor(page === "Plans", x.id)}
               </details>
